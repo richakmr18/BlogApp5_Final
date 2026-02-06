@@ -2,6 +2,7 @@ package com.richa.blogapplication.users;
 
 import com.richa.blogapplication.tokens.TokenService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,8 +15,8 @@ public class UserController {
     private final UserService service;
     private final TokenService tokenService;
 
-    public UserController (UserService service,
-                           @Autowired TokenService tokenService){
+    public UserController (@Autowired UserService service,
+                           @Qualifier("jWTTokenService") TokenService tokenService){
         this.service = service;
         this.tokenService=tokenService;
     }
